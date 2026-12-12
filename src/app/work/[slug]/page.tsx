@@ -6,6 +6,7 @@ import { Rollout } from "@/components/Rollout";
 import { ProjectArt } from "@/components/ProjectArt";
 import { LineBullet } from "@/components/LineBullet";
 import { StationSign } from "@/components/StationSign";
+import { PhoneShot } from "@/components/PhoneShot";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -58,7 +59,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="text-lg leading-relaxed">{p.summary}</p>
         </div>
         <div className="rounded-[1.5rem] p-4" style={{ background: l.soft }}>
-          <ProjectArt slug={p.slug} accent={p.accent} className="mx-auto w-full max-w-xs" />
+          {p.screenshot ? (
+            <PhoneShot {...p.screenshot} />
+          ) : (
+            <ProjectArt slug={p.slug} accent={p.accent} className="mx-auto w-full max-w-xs" />
+          )}
         </div>
       </Rollout>
 

@@ -28,6 +28,7 @@ export type Project = {
   metrics: { value: string; label: string }[];
   highlights: string[];
   stack: string[];
+  screenshot?: { src: string; width: number; height: number; alt: string };
 };
 
 export const projects: Project[] = [
@@ -168,6 +169,12 @@ export const projects: Project[] = [
       "Shared TypeScript types between the React Native app and the Node.js server, with zod validating every input.",
     ],
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Socket.IO", "PostgreSQL", "zod", "Docker"],
+    screenshot: {
+      src: "/projects/football-career-quiz.png",
+      width: 381,
+      height: 842,
+      alt: "Football Career Quiz home screen, where you enter a nickname, create a room or join one with a code",
+    },
   },
 ];
 
