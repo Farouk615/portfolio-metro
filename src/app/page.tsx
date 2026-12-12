@@ -5,6 +5,8 @@ import { MetroMap, MetroList } from "@/components/MetroMap";
 import { Departures } from "@/components/Departures";
 import { Rollout } from "@/components/Rollout";
 import { Intro } from "@/components/Intro";
+import { SkillsBoard } from "@/components/SkillsBoard";
+import { LanguagesSign } from "@/components/LanguagesSign";
 
 export default function Home() {
   return (
@@ -17,6 +19,22 @@ export default function Home() {
         <h2 id="map-title" className="sr-only">Career map</h2>
         <MetroMap />
         <MetroList />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="skills-title">
+        <Rollout className="mb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted">Network zones</p>
+          <h2 id="skills-title" className="mt-2 font-display text-3xl font-bold sm:text-4xl">Skills</h2>
+        </Rollout>
+        <Rollout><SkillsBoard /></Rollout>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pt-16" aria-labelledby="lang-title">
+        <Rollout className="mb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted">Announcements in</p>
+          <h2 id="lang-title" className="mt-2 font-display text-3xl font-bold sm:text-4xl">Languages</h2>
+        </Rollout>
+        <LanguagesSign />
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="dep-title">
