@@ -145,6 +145,30 @@ export const projects: Project[] = [
     ],
     stack: ["Angular", "Spring Boot", "MySQL", "Apache Kafka", "CI/CD"],
   },
+  {
+    slug: "football-career-quiz",
+    name: "Football Career Quiz",
+    tagline: "A real-time multiplayer quiz: guess the footballer from his career path",
+    company: "Personal",
+    period: "2026",
+    domain: "Mobile game",
+    accent: "butter",
+    summary:
+      "A party game for friends. Two to eight players join a room with a short code, then the app reveals a mystery footballer's clubs one at a time, oldest first. The first player to type the right name wins the round, and harder players are worth more points.",
+    metrics: [
+      { value: "Real-time", label: "multiplayer for 2–8 friends per room" },
+      { value: "116", label: "curated footballers tagged by difficulty" },
+      { value: "20s", label: "between each club clue" },
+    ],
+    highlights: [
+      "Built real-time rooms with Socket.IO: lobby, ready checks, a clue every 20 seconds, and a scoreboard at the end.",
+      "Kept it fair with server-side answer checks and timestamps, so the first correct answer really wins, and the name never reaches phones before the reveal.",
+      "Made answers forgiving: capitals and accents don't matter, a unique surname is enough, and nicknames and small typos are accepted.",
+      "Handled real-life mobile networks with reconnection mid-game, plus a new host if the host leaves.",
+      "Shared TypeScript types between the React Native app and the Node.js server, with zod validating every input.",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Node.js", "Socket.IO", "PostgreSQL", "zod", "Docker"],
+  },
 ];
 
 export const experience = [
@@ -179,6 +203,7 @@ export const lines = {
   "Spark-IT": { id: "S", color: "#7b61ff", soft: "#ece8ff", years: "2022 – 2023" },
   "Clarrio.ai": { id: "C", color: "#13a39a", soft: "#dcf3f1", years: "2023 – 2024" },
   "Creativas": { id: "K", color: "#f0604d", soft: "#fde4df", years: "2024 – now" },
+  "Personal": { id: "P", color: "#e0a91f", soft: "#fdf1d3", years: "Side projects" },
 } as const;
 export type LineName = keyof typeof lines;
 export const lineOf = (p: Project) => lines[p.company as LineName];

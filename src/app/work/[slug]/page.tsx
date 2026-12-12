@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {/* route strip: where this stop sits on the whole network */}
       <Rollout className="mt-8 overflow-x-auto">
-        <ol className="grid min-w-[600px] grid-cols-5">
+        <ol className="grid min-w-[680px]" style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))` }}>
           {projects.map((q, k) => {
             const ql = lineOf(q);
             const nxt = projects[k + 1];

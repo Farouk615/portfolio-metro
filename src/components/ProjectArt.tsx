@@ -83,6 +83,22 @@ export function ProjectArt({ slug, accent, className }: { slug: string; accent: 
           <Draw d="M162 115 l8 8 l18 -16" delay={1} />
         </svg>
       );
+    case "football-career-quiz":
+      return (
+        <svg {...common} aria-label="Illustration of a football and a phone showing a quiz clue">
+          <rect x="120" y="18" width="78" height="128" rx="16" fill={paper} stroke={ink} strokeWidth="3" />
+          <Draw d="M134 44 H184" delay={0.2} w={2.5} />
+          <Pop delay={0.35}><rect x="134" y="56" width="50" height="16" rx="8" fill={a} stroke={ink} strokeWidth="2.5" /></Pop>
+          <Pop delay={0.5}><rect x="134" y="80" width="50" height="16" rx="8" fill={a} stroke={ink} strokeWidth="2.5" opacity="0.6" /></Pop>
+          <Pop delay={0.65}><rect x="134" y="104" width="50" height="16" rx="8" fill={paper} stroke={ink} strokeWidth="2.5" strokeDasharray="4 4" /></Pop>
+          <Pop delay={0.9}>
+            <circle cx="70" cy="96" r="34" fill={paper} stroke={ink} strokeWidth="3" />
+            <path d="M70 80 l12 9 -5 14 h-14 l-5 -14 z" fill={ink} />
+            <path d="M70 80 V64 M82 89 l15 -6 M77 103 l9 13 M63 103 l-9 13 M58 89 l-15 -6" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+          </Pop>
+          <Pop delay={1.1}><text x="96" y="44" fontSize="26" fontWeight="800" fill="var(--color-coral)" fontFamily="var(--font-display)">?</text></Pop>
+        </svg>
+      );
     default:
       return (
         <svg {...common} aria-label="Illustration of stacked inventory boxes and a receipt">
